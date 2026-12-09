@@ -1,0 +1,6 @@
+.template
+config.php
+
+*.tmp
+graphify-out/
+storage/backups/

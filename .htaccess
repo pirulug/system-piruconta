@@ -1,0 +1,18 @@
+# Desactivar listado de directorios
+Options -Indexes
+
+# Pagina de error 404 personalizada
+ErrorDocument 404 /404.php
+
+# Proteger carpetas internas y archivos sensibles (sin carpeta public/)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Bloquear acceso directo a directorios internos y ocultos
+  RewriteRule ^(includes|libs|database|cli|cron/jobs|storage/log|graphify-out)(/|$) - [F,L,NC]
+  RewriteRule (^|/)\.(git|agents|vscode|template|env)(/|$) - [F,L,NC]
+
+  # Bloquear archivos sensibles en raiz y subdirectorios
+  RewriteRule ^(config\.php|config\.example\.php|VERSION)$ - [F,L,NC]
+  RewriteRule \.(sql|md|bak|log|tmp|ini)$ - [F,L,NC]
+</IfModule>

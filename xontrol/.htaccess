@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+  # Desactivar reescritura de URLs amigables en xontrol
+  RewriteEngine Off
+</IfModule>
+
+# Documentos index por defecto
+DirectoryIndex index.php login.php
+
+# Prohibir listado de directorios
+Options -Indexes
