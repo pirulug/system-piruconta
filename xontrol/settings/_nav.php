@@ -10,6 +10,12 @@ $current_page = basename($_SERVER["PHP_SELF"]);
       </a>
     </li>
     <li class="nav-item">
+      <a class="nav-link <?= $current_page === "tax.php" ? "active" : "" ?>" href="<?= XONTROL_URL ?>/settings/tax.php">
+        <i class="bi bi-bank me-1"></i>
+        Empresa y Régimen
+      </a>
+    </li>
+    <li class="nav-item">
       <a class="nav-link <?= $current_page === "formats.php" ? "active" : "" ?>" href="<?= XONTROL_URL ?>/settings/formats.php">
         <i class="bi bi-clock-history me-1"></i>
         Formatos y Región

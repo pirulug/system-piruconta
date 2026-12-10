@@ -66,6 +66,8 @@ require_once __DIR__ . "/Sidebar.php";
 require_once __DIR__ . "/clean.php";
 require_once __DIR__ . "/csrf.php";
 require_once __DIR__ . "/functions.php";
+require_once __DIR__ . "/accounting.php";
+require_once __DIR__ . "/apiperu.php";
 
 $lib_files = [
   "/libs/notifier/Notifier.php",

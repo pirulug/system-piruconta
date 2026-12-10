@@ -12,6 +12,70 @@
         </a>
       </li>
 
+      <li class="sidebar-item <?= Sidebar::active("taxes") ?>">
+        <a class="sidebar-link" href="<?= XONTROL_URL ?>/taxes/index.php">
+          <i class="align-middle bi bi-calculator"></i>
+          <span class="align-middle">Liquidación Impuestos</span>
+        </a>
+      </li>
+
+      <li class="sidebar-item <?= Sidebar::active("sales") ?>">
+        <a class="sidebar-link <?= Sidebar::collapsed("sales") ?>" data-bs-toggle="collapse" data-bs-target="#group_sales">
+          <i class="align-middle bi bi-receipt-cutoff me-2"></i>
+          <span class="align-middle">Ventas</span>
+        </a>
+        <ul id="group_sales" class="sidebar-dropdown list-unstyled collapse <?= Sidebar::show("sales") ?>" data-bs-parent="#sidebar">
+          <li class="sidebar-item <?= Sidebar::active("sales/new") ?>">
+            <a class="sidebar-link" href="<?= XONTROL_URL ?>/sales/new.php">
+              <span class="align-middle">Nueva Venta</span>
+            </a>
+          </li>
+          <li class="sidebar-item <?= Sidebar::active(["sales/index", "sales"], ["sales/new"]) ?>">
+            <a class="sidebar-link" href="<?= XONTROL_URL ?>/sales/index.php">
+              <span class="align-middle">Registro de Ventas</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="sidebar-item <?= Sidebar::active("purchases") ?>">
+        <a class="sidebar-link <?= Sidebar::collapsed("purchases") ?>" data-bs-toggle="collapse" data-bs-target="#group_purchases">
+          <i class="align-middle bi bi-bag-check me-2"></i>
+          <span class="align-middle">Compras</span>
+        </a>
+        <ul id="group_purchases" class="sidebar-dropdown list-unstyled collapse <?= Sidebar::show("purchases") ?>" data-bs-parent="#sidebar">
+          <li class="sidebar-item <?= Sidebar::active("purchases/new") ?>">
+            <a class="sidebar-link" href="<?= XONTROL_URL ?>/purchases/new.php">
+              <span class="align-middle">Nueva Compra</span>
+            </a>
+          </li>
+          <li class="sidebar-item <?= Sidebar::active(["purchases/index", "purchases"], ["purchases/new"]) ?>">
+            <a class="sidebar-link" href="<?= XONTROL_URL ?>/purchases/index.php">
+              <span class="align-middle">Registro de Compras</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li class="sidebar-item <?= Sidebar::active("partners") ?>">
+        <a class="sidebar-link <?= Sidebar::collapsed("partners") ?>" data-bs-toggle="collapse" data-bs-target="#group_partners">
+          <i class="align-middle bi bi-building me-2"></i>
+          <span class="align-middle">Clientes y Proveedores</span>
+        </a>
+        <ul id="group_partners" class="sidebar-dropdown list-unstyled collapse <?= Sidebar::show("partners") ?>" data-bs-parent="#sidebar">
+          <li class="sidebar-item <?= Sidebar::active("partners/new") ?>">
+            <a class="sidebar-link" href="<?= XONTROL_URL ?>/partners/new.php">
+              <span class="align-middle">Nuevo Tercero</span>
+            </a>
+          </li>
+          <li class="sidebar-item <?= Sidebar::active(["partners/index", "partners"], ["partners/new"]) ?>">
+            <a class="sidebar-link" href="<?= XONTROL_URL ?>/partners/index.php">
+              <span class="align-middle">Lista de Terceros</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
       <?php if (is_role(["Administrador"])): ?>
         <li class="sidebar-item <?= Sidebar::active("users") ?>">
           <a class="sidebar-link <?= Sidebar::collapsed("users") ?>" data-bs-toggle="collapse" data-bs-target="#group_users">
@@ -39,9 +103,14 @@
               <span class="align-middle">Configuración</span>
             </a>
             <ul id="group_settings" class="sidebar-dropdown list-unstyled collapse <?= Sidebar::show("settings") ?>" data-bs-parent="#sidebar">
-              <li class="sidebar-item <?= Sidebar::active(["settings/index", "settings"], ["formats", "smtp", "mail-templates"]) ?>">
+              <li class="sidebar-item <?= Sidebar::active(["settings/index", "settings"], ["tax", "formats", "smtp", "mail-templates"]) ?>">
                 <a class="sidebar-link" href="<?= XONTROL_URL ?>/settings/index.php">
                   <span class="align-middle">General</span>
+                </a>
+              </li>
+              <li class="sidebar-item <?= Sidebar::active("settings/tax") ?>">
+                <a class="sidebar-link" href="<?= XONTROL_URL ?>/settings/tax.php">
+                  <span class="align-middle">Empresa y Régimen</span>
                 </a>
               </li>
               <li class="sidebar-item <?= Sidebar::active("settings/formats") ?>">
